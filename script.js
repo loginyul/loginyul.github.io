@@ -1,6 +1,11 @@
 "use strict";
 const translations = {
   "ru": {
+    "authorName": "Юлия Логинова",
+    "navHome": "Визитка автора",
+    "navGame": "Охота на лис",
+    "navSign": "Простор без дыма",
+    "allProjects": "Все проекты автора",
     "skip": "К содержимому",
     "projects": "Проекты",
     "eyebrow": "ЛИЧНАЯ СТРАНИЦА · ИГРЫ И ДИЗАЙН",
@@ -17,11 +22,16 @@ const translations = {
     "signText": "Дружелюбный знак для пространств без дыма. Улыбающееся облако, листья и немного заботы друг о друге.",
     "signButton": "Посмотреть и скачать",
     "footer": "Сделано с любопытством.",
-    "pageTitle": "Iuliia Loginova — игры и дизайн",
+    "pageTitle": "Юлия Логинова — игры и дизайн",
     "description": "Проекты Юлии Логиновой: логическая игра «Охота на лис» и знак Prostor bez dima. Играть, знакомиться, скачивать.",
     "navigation": "Навигация"
   },
   "sr": {
+    "authorName": "Јулија Логинова",
+    "navHome": "О ауторки",
+    "navGame": "Лов на лисице",
+    "navSign": "Простор без дима",
+    "allProjects": "Сви пројекти ауторке",
     "skip": "Пређи на садржај",
     "projects": "Пројекти",
     "eyebrow": "ЛИЧНА СТРАНИЦА · ИГРЕ И ДИЗАЈН",
@@ -38,16 +48,21 @@ const translations = {
     "signText": "Пријатељски знак за просторе без дима. Насмејани облак, листови и мало бриге једних о другима.",
     "signButton": "Погледај и преузми",
     "footer": "Створено из радозналости.",
-    "pageTitle": "Iuliia Loginova — игре и дизајн",
+    "pageTitle": "Јулија Логинова — игре и дизајн",
     "description": "Пројекти Јулије Логинове: логичка игра „Лов на лисице” и знак „Простор без дима”. Играјте, истражите, преузмите.",
     "navigation": "Навигација"
   },
   "en": {
+    "authorName": "Yuliya Loginova",
+    "navHome": "Creator’s website",
+    "navGame": "Fox Hunting",
+    "navSign": "Smoke-Free Space",
+    "allProjects": "All projects by the creator",
     "skip": "Skip to content",
     "projects": "Projects",
     "eyebrow": "PERSONAL WEBSITE · GAMES & DESIGN",
     "title": "Ideas worth<br><em>sharing.</em>",
-    "intro": "I’m Iuliia Loginova. Here are my projects:<br class=\"desktop-break\"> a game for logic lovers and a sign that cares about clean air.",
+    "intro": "I’m Yuliya Loginova. Here are my projects:<br class=\"desktop-break\"> a game for logic lovers and a sign that cares about clean air.",
     "myProjects": "My projects",
     "tryNow": "Ready to explore",
     "gameTag": "LOGIC GAME",
@@ -59,8 +74,8 @@ const translations = {
     "signText": "A friendly sign for smoke-free spaces. A smiling cloud, leaves and a little care for one another.",
     "signButton": "Explore & download",
     "footer": "Made with curiosity.",
-    "pageTitle": "Iuliia Loginova — games & design",
-    "description": "Projects by Iuliia Loginova: the Fox Hunting logic game and the Prostor bez dima sign. Play, explore and download.",
+    "pageTitle": "Yuliya Loginova — games & design",
+    "description": "Projects by Yuliya Loginova: the Fox Hunting logic game and the Prostor bez dima sign. Play, explore and download.",
     "navigation": "Navigation"
   }
 };
@@ -100,3 +115,20 @@ function initialLanguage() {
 document.querySelectorAll('[data-lang]').forEach(button => { button.addEventListener('click', () => setLanguage(button.dataset.lang)); });
 window.addEventListener('pageshow', () => setLanguage(initialLanguage(), false));
 setLanguage(initialLanguage(), false);
+
+const authorProjects = document.querySelector('.author-projects');
+if (authorProjects) {
+document.addEventListener('click', event => {
+  if (!authorProjects.contains(event.target)) authorProjects.open = false;
+});
+authorProjects.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && authorProjects.open) {
+    authorProjects.open = false;
+    authorProjects.querySelector('summary').focus();
+  }
+});
+authorProjects.addEventListener('focusout', event => {
+  if (event.relatedTarget && !authorProjects.contains(event.relatedTarget)) authorProjects.open = false;
+});
+
+}
